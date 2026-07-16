@@ -1,0 +1,71 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu - Foodie</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body data-page="menu">
+
+    <nav class="navbar">
+        <a href="index.html" class="nav-logo">
+            <span class="logo-icon"><i class="fas fa-utensils"></i></span>
+            Food<span>ie</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="restaurants.html">Restaurants</a></li>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="cart.html">Cart</a></li>
+            <li><a href="orders.html">Orders</a></li>
+        </ul>
+        <div class="nav-actions">
+            <a href="login.html" class="btn btn-outline btn-sm">Login</a>
+            <a href="register.html" class="btn btn-primary btn-sm">Sign Up</a>
+            <button class="nav-toggle"><i class="fas fa-bars"></i></button>
+        </div>
+    </nav>
+
+    <section class="section">
+        <div class="section-header">
+            <h2 id="restaurant-title">All Foods</h2>
+            <p>Browse our delicious menu</p>
+        </div>
+
+        <div class="search-bar">
+            <input type="text" id="food-search" placeholder="Search foods..." oninput="filterFoods()">
+            <select id="category-filter" onchange="filterFoods()">
+                <option value="">All Categories</option>
+                <option value="Pizza">Pizza</option>
+                <option value="Burger">Burger</option>
+                <option value="Pasta">Pasta</option>
+                <option value="Sushi">Sushi</option>
+                <option value="Salad">Salad</option>
+                <option value="Dessert">Dessert</option>
+                <option value="Drinks">Drinks</option>
+                <option value="Biryani">Biryani</option>
+                <option value="Noodles">Noodles</option>
+                <option value="Mexican">Mexican</option>
+            </select>
+        </div>
+
+        <div class="grid grid-4" id="menu-list">
+            <div class="spinner-wrap"><div class="spinner"></div></div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-bottom">
+            <p>&copy; 2025 Foodie. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="{% static 'script.js' %}"></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cart - Foodie</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body data-page="cart">
+
+    <nav class="navbar">
+        <a href="index.html" class="nav-logo">
+            <span class="logo-icon"><i class="fas fa-utensils"></i></span>
+            Food<span>ie</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="restaurants.html">Restaurants</a></li>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="cart.html">Cart</a></li>
+            <li><a href="orders.html">Orders</a></li>
+        </ul>
+        <div class="nav-actions">
+            <a href="login.html" class="btn btn-outline btn-sm">Login</a>
+            <a href="register.html" class="btn btn-primary btn-sm">Sign Up</a>
+            <button class="nav-toggle"><i class="fas fa-bars"></i></button>
+        </div>
+    </nav>
+
+    <section class="section">
+        <div class="section-header">
+            <h2>Your <span class="accent">Cart</span></h2>
+            <p>Review your items before checkout</p>
+        </div>
+
+        <div style="display:grid;grid-template-columns:2fr 1fr;gap:32px" class="cart-layout">
+            <div id="cart-items">
+                <div class="spinner-wrap"><div class="spinner"></div></div>
+            </div>
+            <div class="cart-summary" id="cart-summary">
+                <h3>Order Summary</h3>
+                <div class="summary-row"><span>Subtotal</span><span id="subtotal">$0.00</span></div>
+                <div class="summary-row"><span>Delivery Fee</span><span id="delivery">$2.99</span></div>
+                <div class="summary-row summary-total"><span>Total</span><span id="total">$0.00</span></div>
+                <a href="checkout.html" class="btn btn-primary btn-lg" style="width:100%;margin-top:20px">Proceed to Checkout <i class="fas fa-arrow-right"></i></a>
+                <a href="menu.html" class="btn btn-ghost" style="width:100%;margin-top:12px">Continue Shopping</a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-bottom">
+            <p>&copy; 2025 Foodie. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="{% static 'script.js' %}"></script>
+</body>
+</html>

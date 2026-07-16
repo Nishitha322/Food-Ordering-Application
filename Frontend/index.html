@@ -1,0 +1,153 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Foodie - Premium Food Ordering</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body data-page="home">
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <a href="index.html" class="nav-logo">
+            <span class="logo-icon"><i class="fas fa-utensils"></i></span>
+            Food<span>ie</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="restaurants.html">Restaurants</a></li>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="cart.html">Cart</a></li>
+            <li><a href="orders.html">Orders</a></li>
+        </ul>
+        <div class="nav-actions">
+            <a href="login.html" class="btn btn-outline btn-sm">Login</a>
+            <a href="register.html" class="btn btn-primary btn-sm">Sign Up</a>
+            <button class="nav-toggle"><i class="fas fa-bars"></i></button>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-content">
+            <span class="hero-badge">🚀 #1 Food Delivery Platform</span>
+            <h1>Delicious Food,<br>Delivered to Your Door</h1>
+            <p>Order from your favorite restaurants with just a few taps. Fresh, fast, and always delicious.</p>
+            <div class="hero-actions">
+                <a href="restaurants.html" class="btn btn-primary btn-lg"><i class="fas fa-utensils"></i> Order Now</a>
+                <a href="register.html" class="btn btn-outline btn-lg">Join Foodie</a>
+            </div>
+            <div class="hero-stats">
+                <div class="hero-stat"><div class="num">500+</div><div class="label">Restaurants</div></div>
+                <div class="hero-stat"><div class="num">10K+</div><div class="label">Happy Customers</div></div>
+                <div class="hero-stat"><div class="num">30min</div><div class="label">Avg Delivery</div></div>
+                <div class="hero-stat"><div class="num">4.8★</div><div class="label">Rating</div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Restaurants -->
+    <section class="section">
+        <div class="section-header">
+            <h2>Featured <span class="accent">Restaurants</span></h2>
+            <p>Discover the best restaurants in your area</p>
+        </div>
+        <div class="grid grid-3" id="featured-restaurants">
+            <div class="spinner-wrap"><div class="spinner"></div></div>
+        </div>
+        <div style="text-align:center;margin-top:40px">
+            <a href="restaurants.html" class="btn btn-secondary btn-lg">View All Restaurants <i class="fas fa-arrow-right"></i></a>
+        </div>
+    </section>
+
+    <!-- Offer Banner -->
+    <section class="offer-banner">
+        <h2>🎉 Get 50% OFF on Your First Order!</h2>
+        <p>Use code <strong>FOODIE50</strong> at checkout. Limited time offer.</p>
+        <a href="register.html" class="btn btn-primary btn-lg pulse">Claim Offer</a>
+    </section>
+
+    <!-- Popular Foods -->
+    <section class="section">
+        <div class="section-header">
+            <h2>Popular <span class="accent">Foods</span></h2>
+            <p>Most loved dishes by our customers</p>
+        </div>
+        <div class="grid grid-4" id="popular-foods">
+            <div class="spinner-wrap"><div class="spinner"></div></div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section">
+        <div class="section-header">
+            <h2>What Our <span class="accent">Customers Say</span></h2>
+            <p>Real stories from real foodies</p>
+        </div>
+        <div class="grid grid-3">
+            <div class="testimonial">
+                <div class="quote">"Foodie has completely changed how I order food. The interface is so clean and delivery is always on time!"</div>
+                <div class="author">Sarah Johnson</div>
+                <div class="role">Loyal Customer</div>
+            </div>
+            <div class="testimonial">
+                <div class="quote">"As a restaurant owner, Foodie helped me reach thousands of new customers. The dashboard is incredibly easy to use."</div>
+                <div class="author">Michael Chen</div>
+                <div class="role">Restaurant Owner</div>
+            </div>
+            <div class="testimonial">
+                <div class="quote">"The variety of restaurants and cuisines is amazing. I can order anything, anytime, anywhere!"</div>
+                <div class="author">Emily Davis</div>
+                <div class="role">Food Blogger</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <h3><i class="fas fa-utensils"></i> Foodie</h3>
+                <p>Your favorite food, delivered fast and fresh. Order from the best restaurants in your city with just a few taps.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="restaurants.html">Restaurants</a></li>
+                    <li><a href="menu.html">Menu</a></li>
+                    <li><a href="cart.html">Cart</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Account</h4>
+                <ul>
+                    <li><a href="login.html">Login</a></li>
+                    <li><a href="register.html">Register</a></li>
+                    <li><a href="orders.html">My Orders</a></li>
+                    <li><a href="customer_dashboard.html">Dashboard</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact</h4>
+                <ul>
+                    <li><a href="mailto:hello@foodie.com">hello@foodie.com</a></li>
+                    <li><a href="tel:+1234567890">+1 (234) 567-890</a></li>
+                    <li>123 Food Street, NY</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Foodie. All rights reserved. Built with Django & Fetch API.</p>
+        </div>
+    </footer>
+
+    <script src="{% static 'script.js' %}"></script>
+</body>
+</html>

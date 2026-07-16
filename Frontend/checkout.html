@@ -1,0 +1,110 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - Foodie</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body data-page="checkout">
+
+    <nav class="navbar">
+        <a href="index.html" class="nav-logo">
+            <span class="logo-icon"><i class="fas fa-utensils"></i></span>
+            Food<span>ie</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="restaurants.html">Restaurants</a></li>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="cart.html">Cart</a></li>
+            <li><a href="orders.html">Orders</a></li>
+        </ul>
+        <div class="nav-actions">
+            <a href="login.html" class="btn btn-outline btn-sm">Login</a>
+            <a href="register.html" class="btn btn-primary btn-sm">Sign Up</a>
+            <button class="nav-toggle"><i class="fas fa-bars"></i></button>
+        </div>
+    </nav>
+
+    <section class="section">
+        <div class="section-header">
+            <h2>Check<span class="accent">out</span></h2>
+            <p>Complete your order</p>
+        </div>
+
+        <div style="display:grid;grid-template-columns:2fr 1fr;gap:32px" class="cart-layout">
+            <div class="auth-card" style="max-width:none">
+                <form id="checkout-form">
+                    <h3 style="margin-bottom:20px"><i class="fas fa-map-marker-alt"></i> Delivery Address</h3>
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" id="del_name" placeholder="Recipient name" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Phone</label>
+                            <input type="text" id="del_phone" placeholder="Contact number" required>
+                        </div>
+                        <div class="form-group">
+                            <label>City</label>
+                            <input type="text" id="del_city" placeholder="City" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Full Address</label>
+                        <textarea id="del_address" placeholder="House no, Street, Area..." required></textarea>
+                    </div>
+
+                    <h3 style="margin:28px 0 20px"><i class="fas fa-credit-card"></i> Payment Method</h3>
+                    <div style="display:flex;flex-direction:column;gap:12px">
+                        <label style="display:flex;align-items:center;gap:12px;padding:16px;border:2px solid var(--neutral-200);border-radius:14px;cursor:pointer;transition:var(--transition)" class="pay-option">
+                            <input type="radio" name="payment" value="COD" checked onchange="selectPayment(this)">
+                            <i class="fas fa-money-bill-wave" style="color:var(--success-500);font-size:1.3rem"></i>
+                            <span style="font-weight:600">Cash on Delivery</span>
+                        </label>
+                        <label style="display:flex;align-items:center;gap:12px;padding:16px;border:2px solid var(--neutral-200);border-radius:14px;cursor:pointer;transition:var(--transition)" class="pay-option">
+                            <input type="radio" name="payment" value="Card" onchange="selectPayment(this)">
+                            <i class="fas fa-credit-card" style="color:var(--secondary-500);font-size:1.3rem"></i>
+                            <span style="font-weight:600">Credit / Debit Card</span>
+                        </label>
+                        <label style="display:flex;align-items:center;gap:12px;padding:16px;border:2px solid var(--neutral-200);border-radius:14px;cursor:pointer;transition:var(--transition)" class="pay-option">
+                            <input type="radio" name="payment" value="UPI" onchange="selectPayment(this)">
+                            <i class="fas fa-wallet" style="color:var(--accent-500);font-size:1.3rem"></i>
+                            <span style="font-weight:600">UPI / Wallet</span>
+                        </label>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-lg" style="width:100%;margin-top:28px"><i class="fas fa-check-circle"></i> Place Order</button>
+                </form>
+            </div>
+
+            <div class="cart-summary">
+                <h3>Order Summary</h3>
+                <div id="checkout-summary">
+                    <div class="spinner-wrap"><div class="spinner"></div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-bottom">
+            <p>&copy; 2025 Foodie. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        function selectPayment(input) {
+            document.querySelectorAll('.pay-option').forEach(opt => opt.style.borderColor = 'var(--neutral-200)');
+            input.parentElement.style.borderColor = 'var(--primary-400)';
+        }
+    </script>
+    <script src="{% static 'script.js' %}"></script>
+</body>
+</html>

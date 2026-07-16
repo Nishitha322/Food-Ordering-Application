@@ -1,0 +1,103 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Foodie</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body data-page="admin-dashboard">
+
+    <nav class="navbar">
+        <a href="index.html" class="nav-logo">
+            <span class="logo-icon"><i class="fas fa-utensils"></i></span>
+            Food<span>ie</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="restaurants.html">Restaurants</a></li>
+            <li><a href="menu.html">Menu</a></li>
+        </ul>
+        <div class="nav-actions">
+            <a href="index.html" class="btn btn-outline btn-sm"><i class="fas fa-home"></i> Home</a>
+            <button class="nav-toggle"><i class="fas fa-bars"></i></button>
+        </div>
+    </nav>
+
+    <div class="dash-page">
+        <div class="dash-container" id="admin-dash">
+            <div class="dash-header">
+                <div>
+                    <h1><i class="fas fa-shield-alt"></i> Admin Dashboard</h1>
+                    <p>Manage all customers, restaurants, foods, orders and cart</p>
+                </div>
+            </div>
+
+            <div class="stat-grid">
+                <div class="stat-card">
+                    <div class="stat-icon primary"><i class="fas fa-users"></i></div>
+                    <div class="stat-info"><div class="num" id="stat-customers">0</div><div class="label">Customers</div></div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon secondary"><i class="fas fa-store"></i></div>
+                    <div class="stat-info"><div class="num" id="stat-restaurants">0</div><div class="label">Restaurants</div></div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon success"><i class="fas fa-utensils"></i></div>
+                    <div class="stat-info"><div class="num" id="stat-foods-admin">0</div><div class="label">Foods</div></div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon warning"><i class="fas fa-shopping-bag"></i></div>
+                    <div class="stat-info"><div class="num" id="stat-orders-admin">0</div><div class="label">Orders</div></div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon primary"><i class="fas fa-shopping-cart"></i></div>
+                    <div class="stat-info"><div class="num" id="stat-cart-admin">0</div><div class="label">Cart Items</div></div>
+                </div>
+            </div>
+
+            <div class="section-header" style="text-align:left;margin-bottom:24px">
+                <h2>Customers</h2>
+            </div>
+            <div id="admin-customers" style="margin-bottom:40px">
+                <div class="spinner-wrap"><div class="spinner"></div></div>
+            </div>
+
+            <div class="section-header" style="text-align:left;margin-bottom:24px">
+                <h2>Restaurants</h2>
+            </div>
+            <div id="admin-restaurants" style="margin-bottom:40px">
+                <div class="spinner-wrap"><div class="spinner"></div></div>
+            </div>
+
+            <div class="section-header" style="text-align:left;margin-bottom:24px">
+                <h2>Foods</h2>
+            </div>
+            <div id="admin-foods" style="margin-bottom:40px">
+                <div class="spinner-wrap"><div class="spinner"></div></div>
+            </div>
+
+            <div class="section-header" style="text-align:left;margin-bottom:24px">
+                <h2>Orders</h2>
+            </div>
+            <div id="admin-orders" style="margin-bottom:40px">
+                <div class="spinner-wrap"><div class="spinner"></div></div>
+            </div>
+
+            <div class="section-header" style="text-align:left;margin-bottom:24px">
+                <h2>Cart</h2>
+            </div>
+            <div id="admin-cart">
+                <div class="spinner-wrap"><div class="spinner"></div></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{% static 'script.js' %}"></script>
+</body>
+</html>

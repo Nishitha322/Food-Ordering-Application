@@ -1,0 +1,95 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Foodie</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body data-page="register">
+
+    <div class="auth-page">
+        <div class="auth-card">
+            <h2>Create Account</h2>
+            <p class="subtitle">Join Foodie today</p>
+
+            <div class="role-tabs">
+                <div class="role-tab active" data-role="customer">Customer</div>
+                <div class="role-tab" data-role="restaurant">Restaurant</div>
+            </div>
+
+            <form id="register-form">
+                <div id="customer-fields">
+                    <div class="form-group">
+                        <label><i class="fas fa-user"></i> Full Name</label>
+                        <input type="text" id="full_name" placeholder="John Doe" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label><i class="fas fa-envelope"></i> Email</label>
+                            <input type="email" id="email" placeholder="you@example.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-phone"></i> Phone</label>
+                            <input type="text" id="phone" placeholder="+1234567890" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-map-marker-alt"></i> Address</label>
+                        <textarea id="address" placeholder="Your delivery address" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-lock"></i> Password</label>
+                        <input type="password" id="password" placeholder="Create a password" required>
+                    </div>
+                </div>
+                <div id="restaurant-fields" style="display:none">
+                    <div class="form-group">
+                        <label><i class="fas fa-store"></i> Restaurant Name</label>
+                        <input type="text" id="restaurant_name" placeholder="The Great Bistro">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label><i class="fas fa-user"></i> Owner Name</label>
+                            <input type="text" id="owner_name" placeholder="Owner name">
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-utensils"></i> Cuisine</label>
+                            <input type="text" id="cuisine" placeholder="Italian, Indian...">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label><i class="fas fa-map-marker-alt"></i> Location</label>
+                            <input type="text" id="location" placeholder="City, State">
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-phone"></i> Contact</label>
+                            <input type="text" id="contact" placeholder="Phone number">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-star"></i> Initial Rating (0-5)</label>
+                        <input type="number" id="rating" placeholder="4.5" step="0.1" min="0" max="5">
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-lg" style="width:100%;margin-top:8px">Register</button>
+            </form>
+
+            <div class="form-switch">
+                Already have an account? <a href="login.html">Login here</a>
+            </div>
+            <div style="text-align:center;margin-top:16px">
+                <a href="index.html" style="color:var(--neutral-400);font-size:0.9rem"><i class="fas fa-arrow-left"></i> Back to Home</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="{% static 'script.js' %}"></script>
+</body>
+</html>
